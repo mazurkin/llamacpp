@@ -41,7 +41,8 @@ env-poetry-update:
 
 .PHONY: env-poetry-show
 env-poetry-show:
-	@bin/run poetry show --tree
+	@conda run --no-capture-output --live-stream --name "$(CONDA_ENV_NAME)" \
+		poetry show --tree
 
 .PHONY: env-poetry-lock
 env-poetry-lock:
