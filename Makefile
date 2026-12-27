@@ -26,6 +26,7 @@ env-create:
 		conda-forge::libgcc=15.2.0 \
 		conda-forge::libstdcxx-ng=15.2.0 \
 		conda-forge::libcurl=8.21.0 \
+		conda-forge::nccl=2.32.7.1 \
 		nvidia::cudnn==9.23.1.3 \
 		nvidia::cuda-toolkit=13.3.1
 
@@ -101,6 +102,8 @@ build-configure:
 	@conda run --no-capture-output --live-stream --name "$(CONDA_ENV_NAME)" --cwd "$(ROOT)/llamacpp/build" \
 		cmake .. \
 			-DGGML_CUDA=ON \
+			-DGGML_CCACHE=OFF \
+			-DBUILD_SHARED_LIBS=ON \
 			-DLLAMA_BUILD_EXAMPLES=ON \
 			-DLLAMA_BUILD_SERVER=ON \
 			-DLLAMA_BUILD_UI=ON \
@@ -108,7 +111,6 @@ build-configure:
 			-DCMAKE_CXX_ABI_COMPILED=FALSE \
 			-DCMAKE_C_ABI_COMPILED=FALSE \
 			-DCMAKE_CUDA_ABI_COMPILED=FALSE \
-			-DGGML_CCACHE=OFF \
 			-DCMAKE_INSTALL_LIBDIR= \
 	| tee "$(ROOT)/build-configure.log"
 
