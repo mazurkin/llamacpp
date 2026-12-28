@@ -17,9 +17,9 @@ CUDA_ARCHITECTURE ?= 80
 
 .PHONY: env-create
 env-create:
-	@conda create --yes --copy --name "$(CONDA_ENV_NAME)" \
-		conda-forge::python=3.12.12 \
-		conda-forge::poetry=2.2.1 \
+	@conda create --yes --copy --name "$(CONDA_ENV_NAME)" --solver=libmamba \
+		conda-forge::python=3.12.16 \
+		conda-forge::poetry=2.5.3 \
 		conda-forge::cmake=4.1.2 \
 		conda-forge::gcc=13.4.0 \
 		conda-forge::libgcc-ng=15.2.0 \
@@ -27,8 +27,8 @@ env-create:
 		conda-forge::libstdcxx-ng=15.2.0 \
 		conda-forge::libcurl=8.21.0 \
 		conda-forge::nccl=2.32.7.1 \
-		nvidia::cudnn==9.23.1.3 \
-		nvidia::cuda-toolkit=13.3.1
+		conda-forge::cudnn==9.23.1.3 \
+		conda-forge::cuda-toolkit=13.3.1
 
 .PHONY: env-poetry-install
 env-poetry-install:
