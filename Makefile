@@ -99,9 +99,12 @@ build-init:
 
 .PHONY: build-configure
 build-configure:
-	@conda run --no-capture-output --live-stream --name "$(CONDA_ENV_NAME)" --cwd "$(ROOT)/llamacpp/build" \
-		cmake .. \
+	@conda run --no-capture-output --live-stream --name "$(CONDA_ENV_NAME)" --cwd "$(ROOT)/llamacpp" \
+		cmake \
+			-B build \
+			-DCMAKE_BUILD_TYPE=Release \
 			-DGGML_CUDA=ON \
+			-DGGML_CUDA_FA=ON \
 			-DGGML_CCACHE=OFF \
 			-DBUILD_SHARED_LIBS=ON \
 			-DLLAMA_BUILD_EXAMPLES=ON \
@@ -116,8 +119,11 @@ build-configure:
 
 .PHONY: build-release
 build-release:
-	@conda run --no-capture-output --live-stream --name "$(CONDA_ENV_NAME)" --cwd "$(ROOT)/llamacpp/build" \
-		cmake --build . --config Release -j 8 \
+	@conda run --no-capture-output --live-stream --name "$(CONDA_ENV_NAME)" --cwd "$(ROOT)/llamacpp" \
+		cmake \
+			--build build \
+			--config Release \
+			-j 8 \
 	| tee "$(ROOT)/build-release.log"
 
 .PHONY: build
